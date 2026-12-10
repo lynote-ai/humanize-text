@@ -161,6 +161,18 @@ provider = "orcarouter"
 model = "deepseek/deepseek-chat"   # any OrcaRouter model slug
 ```
 
+**Nodecode:**
+
+```toml
+[api_keys]
+nodecode_api_key = "sk-nc-..."
+niutrans_api_key = "your-key"
+
+[llm]
+provider = "nodecode"
+model = "nodecode-cyber-v1"
+```
+
 Override the endpoint with `base_url` in `[llm]`, or via the `LLM_BASE_URL` / `LLM_API_KEY` environment variables. Full reference: [docs/configuration.md](docs/configuration.md).
 
 </details>
