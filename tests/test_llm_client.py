@@ -58,6 +58,19 @@ def test_orcarouter_provider():
     assert llm["display_name"] == "OrcaRouter"
 
 
+def test_nodecode_provider():
+    config = {
+        "api_keys": {"nodecode_api_key": "sk-nc-test"},
+        "llm": {"provider": "nodecode"},
+    }
+    llm = resolve_llm_config(config)
+    assert llm["provider"] == "nodecode"
+    assert llm["base_url"] == "https://api.nodecode.ai/v1"
+    assert llm["model"] == "nodecode-cyber-v1"
+    assert llm["api_key"] == "sk-nc-test"
+    assert llm["display_name"] == "Nodecode"
+
+
 def test_base_url_override():
     config = {
         "api_keys": {"openrouter_api_key": "sk-or-test"},
@@ -124,6 +137,16 @@ def test_orcarouter_env_key(monkeypatch):
     monkeypatch.setenv("ORCAROUTER_API_KEY", "env-orca-key")
     llm = resolve_llm_config(config)
     assert llm["api_key"] == "env-orca-key"
+
+
+def test_nodecode_env_key(monkeypatch):
+    config = {
+        "api_keys": {},
+        "llm": {"provider": "nodecode"},
+    }
+    monkeypatch.setenv("NODECODE_API_KEY", "env-nc-key")
+    llm = resolve_llm_config(config)
+    assert llm["api_key"] == "env-nc-key"
 
 
 def test_missing_api_key_raises():
