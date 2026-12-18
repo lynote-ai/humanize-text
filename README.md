@@ -71,7 +71,7 @@ python -m src.standard.pipeline --input "Your AI-generated text here"
 ## Why this project
 
 - **Open, not a black box.** Most humanizers hide what they do behind marketing claims. Here every step is readable code, and every run can be traced.
-- **Runs end-to-end with your own keys.** DeepSeek (default), OpenRouter, Atlas Cloud, OrcaRouter, LiteLLM, or any OpenAI-compatible endpoint.
+- **Runs end-to-end with your own keys.** DeepSeek (default), OpenRouter, Atlas Cloud, OrcaRouter, AI/ML API, LiteLLM, or any OpenAI-compatible endpoint.
 - **Three ways to run it.** Python CLI, a no-code [n8n workflow](n8n/humanize_standard.json), or Docker.
 - **Research included.** We also open-source the [structure-first data pipeline](#-how-we-train-our-own-model-research) we use to train our own rewrite model.
 
@@ -116,7 +116,7 @@ Technical details: [docs/pipeline.md](docs/pipeline.md) · [docs/techniques.md](
 | **Hosted** | Anyone who wants zero setup | [lynote.ai](https://lynote.ai/ai-humanizer?utm_source=github&utm_medium=readme&utm_campaign=humanize-text&utm_content=ways-to-run) or the [Humanizer API](#hosted-version-lynoteai--api) |
 
 <details>
-<summary><b>Configuration examples (DeepSeek, OpenRouter, Atlas Cloud, OrcaRouter)</b></summary>
+<summary><b>Configuration examples (DeepSeek, OpenRouter, Atlas Cloud, OrcaRouter, AI/ML API)</b></summary>
 
 **DeepSeek (default):**
 
@@ -163,6 +163,18 @@ niutrans_api_key = "your-key"
 [llm]
 provider = "orcarouter"
 model = "deepseek/deepseek-chat"   # any OrcaRouter model slug
+```
+
+**AI/ML API:**
+
+```toml
+[api_keys]
+aimlapi_api_key = "..."
+niutrans_api_key = "your-key"
+
+[llm]
+provider = "aimlapi"
+model = "deepseek/deepseek-chat"   # any AI/ML API chat model slug
 ```
 
 Override the endpoint with `base_url` in `[llm]`, or via the `LLM_BASE_URL` / `LLM_API_KEY` environment variables. Full reference: [docs/configuration.md](docs/configuration.md).
