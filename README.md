@@ -45,6 +45,10 @@ Quantum computing has attracted much attention as an innovative method for solvi
 
 <sub>Excerpt from [Example 01](examples/showcase/example_01.md) — the full trace shows every intermediate step (Chinese → Japanese → Finnish → English).</sub>
 
+## More from Lynote
+
+We also built [Lynote AI Study Agent](https://github.com/lynote-ai/ai-study-agent), an open-source AI Tutor skill with a permission table that defines what it can do and when it needs to ask. The repo includes a benchmark of 19 models across 3,435 conversations. See what each model does when a student asks it to move an exam, clear their study history, or just give them the answer.
+
 ---
 
 ## 🚀 Quick start
