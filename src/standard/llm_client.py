@@ -34,6 +34,12 @@ PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
         "api_key_field": "orcarouter_api_key",
         "display_name": "OrcaRouter",
     },
+    "aimlapi": {
+        "base_url": "https://api.aimlapi.com/v1",
+        "model": "deepseek/deepseek-chat",
+        "api_key_field": "aimlapi_api_key",
+        "display_name": "AI/ML API",
+    },
     "litellm": {
         "base_url": "",
         "model": "deepseek/deepseek-chat",
@@ -97,6 +103,10 @@ def resolve_llm_config(config: dict) -> dict[str, Any]:
         api_key = atlas_key
     elif provider == "orcarouter" and (or_key := os.environ.get("ORCAROUTER_API_KEY")):
         api_key = or_key
+    elif provider == "aimlapi" and (
+        aiml_key := os.environ.get("AIMLAPI_API_KEY") or os.environ.get("AIML_API_KEY")
+    ):
+        api_key = aiml_key
 
     if not api_key and provider != "litellm":
         raise ValueError(
