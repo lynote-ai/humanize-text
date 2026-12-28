@@ -2,7 +2,11 @@
 
 import pytest
 
-from src.standard.llm_client import normalize_chat_completions_url, resolve_llm_config
+from src.standard.llm_client import (
+    PROVIDER_DEFAULTS,
+    normalize_chat_completions_url,
+    resolve_llm_config,
+)
 
 
 def test_deepseek_defaults_backward_compat():
@@ -56,6 +60,35 @@ def test_orcarouter_provider():
     assert llm["model"] == "deepseek/deepseek-chat"
     assert llm["api_key"] == "sk-orca-test"
     assert llm["display_name"] == "OrcaRouter"
+
+
+def test_trustedrouter_provider():
+    config = {
+        "api_keys": {"trustedrouter_api_key": "sk-tr-test"},
+        "llm": {"provider": "trustedrouter", "app_title": ""},
+    }
+    llm = resolve_llm_config(config)
+    assert llm["provider"] == "trustedrouter"
+    assert llm["base_url"] == "https://api.trustedrouter.com/v1"
+    assert llm["model"] == "deepseek/deepseek-v4-flash"
+    assert llm["api_key"] == "sk-tr-test"
+    assert llm["display_name"] == "TrustedRouter"
+    assert llm["extra_headers"] == {"X-Title": "Humanize Text"}
+
+
+def test_default_app_title_is_trustedrouter_only():
+    for provider in PROVIDER_DEFAULTS:
+        llm = resolve_llm_config({
+            "api_keys": {f"{provider}_api_key": "sk-test"},
+            "llm": {"provider": provider},
+        })
+        assert bool(llm["extra_headers"]) == (provider == "trustedrouter")
+
+    llm = resolve_llm_config({
+        "api_keys": {"trustedrouter_api_key": "sk-tr-test"},
+        "llm": {"provider": "trustedrouter", "app_title": "My App"},
+    })
+    assert llm["extra_headers"] == {"X-Title": "My App"}
 
 
 def test_base_url_override():
@@ -124,6 +157,16 @@ def test_orcarouter_env_key(monkeypatch):
     monkeypatch.setenv("ORCAROUTER_API_KEY", "env-orca-key")
     llm = resolve_llm_config(config)
     assert llm["api_key"] == "env-orca-key"
+
+
+def test_trustedrouter_env_key(monkeypatch):
+    config = {
+        "api_keys": {},
+        "llm": {"provider": "trustedrouter"},
+    }
+    monkeypatch.setenv("TRUSTEDROUTER_API_KEY", "env-tr-key")
+    llm = resolve_llm_config(config)
+    assert llm["api_key"] == "env-tr-key"
 
 
 def test_missing_api_key_raises():
