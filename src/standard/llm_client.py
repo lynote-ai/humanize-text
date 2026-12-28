@@ -34,6 +34,13 @@ PROVIDER_DEFAULTS: dict[str, dict[str, str]] = {
         "api_key_field": "orcarouter_api_key",
         "display_name": "OrcaRouter",
     },
+    "trustedrouter": {
+        "base_url": "https://api.trustedrouter.com/v1",
+        "model": "deepseek/deepseek-v4-flash",
+        "api_key_field": "trustedrouter_api_key",
+        "display_name": "TrustedRouter",
+        "app_title": "Humanize Text",
+    },
     "litellm": {
         "base_url": "",
         "model": "deepseek/deepseek-chat",
@@ -97,6 +104,8 @@ def resolve_llm_config(config: dict) -> dict[str, Any]:
         api_key = atlas_key
     elif provider == "orcarouter" and (or_key := os.environ.get("ORCAROUTER_API_KEY")):
         api_key = or_key
+    elif provider == "trustedrouter" and (tr_key := os.environ.get("TRUSTEDROUTER_API_KEY")):
+        api_key = tr_key
 
     if not api_key and provider != "litellm":
         raise ValueError(
@@ -107,7 +116,7 @@ def resolve_llm_config(config: dict) -> dict[str, Any]:
     extra_headers: dict[str, str] = {}
     if http_referer := llm_cfg.get("http_referer"):
         extra_headers["HTTP-Referer"] = http_referer
-    if app_title := llm_cfg.get("app_title"):
+    if app_title := llm_cfg.get("app_title") or defaults.get("app_title"):
         extra_headers["X-Title"] = app_title
 
     return {
